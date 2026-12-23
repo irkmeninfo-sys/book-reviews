@@ -1,149 +1,129 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Миры, рождённые из слов — материалы</title>
-  <meta name="description" content="Честные разборы и прямые ссылки на книги. Без воды и навязывания.">
-  <style>
-    /* Общие стили: одинаковы на всех страницах */
-    *, *::before, *::after { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      color: #333;
-      background: #FAFAFA;
-    }
-    a { color: inherit; text-underline-offset: 3px; }
-    time { white-space: nowrap; }
-    a:focus-visible { outline: 3px solid #4A90E2; outline-offset: 2px; }
-
-    .site-header, main, .site-footer {
-      width: min(100% - 32px, 680px);
-      margin-inline: auto;
-    }
-    .site-header { padding: 28px 0 20px; border-bottom: 1px solid #E5E5E5; }
-    .site-title { margin: 0 0 8px; font-size: 1.5rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
-    .site-subtitle { margin: 0; color: #555; }
-    main { flex: 1; padding: 24px 0 40px; }
-    .site-footer { padding: 20px 0 24px; border-top: 1px solid #E5E5E5; font-size: .875rem; color: #666; }
-    .site-footer p { margin: 0 0 8px; }
-
-    .button {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 8px;
-      background: #222;
-      color: #FFF;
-      font-weight: 600;
-      text-align: center;
-      text-decoration: none;
-      transition: background-color .2s ease;
-    }
-    .button:hover, .button:focus-visible { background: #4A4A4A; }
-
-    @media (min-width: 600px) {
-      .site-title { font-size: 2rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; }
-    }
-
-    /* Главная */
-    .intro { margin: 0 0 24px; }
-    .review-card {
-      display: flow-root;
-      margin-bottom: 16px;
-      padding: 16px;
-      background: #FFF;
-      border-left: 4px solid;
-      border-radius: 8px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .review-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 0, 0, .12); }
-    .review-card.litrpg { border-left-color: #4A90E2; }
-    .review-card.survival { border-left-color: #D0021B; }
-    .review-card.prose { border-left-color: #7B7B7B; }
-    .book-cover {
-      float: left;
-      width: 80px;
-      height: auto;
-      aspect-ratio: 2 / 3;
-      object-fit: cover;
-      margin-right: 16px;
-      border-radius: 4px;
-      background: #E4E4E4;
-      color: #666;
-      font-size: .75rem;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
-    }
-    .card-body { display: flow-root; }
-    .card-meta { margin: 0 0 4px; font-size: .8125rem; color: #666; }
-    .card-title { margin: 0; font-size: 1.15rem; line-height: 1.35; }
-    .card-title a { text-decoration: none; }
-    .card-title a:hover { text-decoration: underline; }
-    .card-author { margin: 2px 0 8px; font-size: .9375rem; color: #555; }
-    .card-excerpt { margin: 0 0 12px; }
-
-    @media (min-width: 600px) {
-      .review-card { padding: 20px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Миры, рождённые из слов — материалы</title>
+<meta name="description" content="Честные разборы и прямые ссылки на книги. Без воды и навязывания.">
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    font-family: "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #2c2a26;
+    background: linear-gradient(135deg, #f3ede1 0%, #e7ddca 100%);
+}
+a { color: inherit; text-decoration: none; }
+.site-header, main, .site-footer { width: min(100% - 32px, 720px); margin-inline: auto; }
+.site-header { padding: 28px 0 20px; border-bottom: 1px solid #d9cfba; }
+.site-title { font-size: 1.5rem; font-weight: 700; margin: 0; }
+.site-sub { color: #6b6253; margin: 4px 0 0; font-size: .95rem; }
+.nav { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; font-size: .9rem; }
+.nav a { color: #5a5142; border-bottom: 1px solid transparent; }
+.nav a:hover { border-bottom-color: #5a5142; }
+.intro { padding: 24px 0 8px; color: #4a443a; }
+.section-title { font-size: 1.1rem; margin: 28px 0 14px; color: #2c2a26; }
+.review-card {
+    background: #fffdf9; border-radius: 8px; padding: 18px 20px; margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(60,45,20,.08); border-left: 4px solid #b9a77f;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.review-card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(60,45,20,.14); }
+.review-card.litrpg { border-left-color: #4A90E2; }
+.review-card.popadancy { border-left-color: #2e8b57; }
+.review-card.boevoe { border-left-color: #c0392b; }
+.review-card.postap { border-left-color: #8e44ad; }
+.review-card.prose { border-left-color: #7B7B7B; }
+.card-meta { font-size: .8rem; color: #8a7f6a; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .03em; }
+.card-title { font-size: 1.15rem; margin: 0 0 4px; }
+.card-author { color: #6b6253; margin: 0 0 10px; font-size: .95rem; }
+.card-excerpt { margin: 0 0 14px; color: #3a352c; }
+.button { display: inline-block; padding: 9px 18px; background: #2c2a26; color: #fffdf9; border-radius: 4px; font-size: .9rem; }
+.button:hover { background: #4a443a; }
+.button.soon { background: #b9a77f; cursor: default; }
+.site-footer { padding: 24px 0 40px; border-top: 1px solid #d9cfba; margin-top: 16px; color: #6b6253; font-size: .85rem; }
+.site-footer a { text-decoration: underline; }
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <h1 class="site-title">Миры, рождённые из слов&nbsp;— материалы</h1>
-    <p class="site-subtitle">Честные разборы и прямые ссылки на книги. Без воды и навязывания.</p>
-  </header>
+<header class="site-header">
+    <h1 class="site-title">Миры, рождённые из слов</h1>
+    <p class="site-sub">Честные разборы и прямые ссылки на книги. Без воды и навязывания.</p>
+    <nav class="nav">
+        <a href="#litrpg">ЛитРПГ и фэнтези</a>
+        <a href="#popadancy">Попаданцы</a>
+        <a href="#boevoe">Боевое фэнтези</a>
+        <a href="#postap">Постапокалипсис</a>
+        <a href="#prose">Серьёзная проза</a>
+    </nav>
+</header>
+<main id="content">
+    <p class="intro">Здесь лежат короткие обзоры книг, которые действительно стоили времени. Каждый обзор — это суть без пересказа сюжета, честное «что работает, что нет» и прямые ссылки на магазины.</p>
 
-  <main>
-    <p class="intro">Здесь лежат короткие обзоры книг, которые действительно стоили времени. Каждый обзор&nbsp;— это суть без пересказа сюжета, честное «что работает, что нет» и прямые ссылки на магазины.</p>
+    <h2 class="section-title" id="litrpg">ЛитРПГ и фэнтези</h2>
+    <article class="review-card litrpg">
+        <p class="card-meta">14 марта 2026</p>
+        <h3 class="card-title">Лес Сломанных Долгов</h3>
+        <p class="card-author">Виктор Горн</p>
+        <p class="card-excerpt">Работает темп и прозрачные правила прогрессии: система классов читается без справочника. Не работают циклы после второй сотни страниц — задания начинают повторяться. Для знакомства с жанром подойдёт, на сериал не тянет.</p>
+        <a class="button" href="gorn-les.html">Читать обзор</a>
+    </article>
+    <article class="review-card litrpg">
+        <p class="card-meta">Новое в жанре · топ ЛитРПГ на Author.Today</p>
+        <h3 class="card-title">Самый странный нуб</h3>
+        <p class="card-author">Артём Каменистый</p>
+        <p class="card-excerpt">Один из самых цитируемых ЛитРПГ-циклов на самиздате: герой-новичок в системе, где правила ломаются с первой же главы. Динамичная боёвка, юмор, понятная прогрессия. Подводка — обзор напишу после перечитывания.</p>
+        <a class="button soon" href="#">Обзор скоро</a>
+    </article>
 
-    <section aria-label="Обзоры книг">
-      <article class="review-card litrpg">
-        <img class="book-cover" src="https://via.placeholder.com/120x180?text=Обложка" width="120" height="180" alt="Обложка книги «Лес Сломанных Долгов»">
-        <div class="card-body">
-          <p class="card-meta">ЛитРПГ и фэнтези · <time datetime="2026-03-14">14 марта 2026</time></p>
-          <h2 class="card-title"><a href="gorn-les.html">Лес Сломанных Долгов</a></h2>
-          <p class="card-author">Виктор Горн</p>
-          <p class="card-excerpt">Работает темп и прозрачные правила прогрессии…</p>
-          <a class="button" href="gorn-les.html" aria-label="Читать обзор: Лес Сломанных Долгов">Читать обзор</a>
-        </div>
-      </article>
+    <h2 class="section-title" id="popadancy">Попаданцы</h2>
+    <article class="review-card popadancy">
+        <p class="card-meta">Топ жанра · Author.Today</p>
+        <h3 class="card-title">Ферзь</h3>
+        <p class="card-author">Дмитрий Шимохин</p>
+        <p class="card-excerpt">Попаданец в чужое тело и чужую эпоху, где ставка на интеллект, а не на «имбу». Аккуратная альтернативка с шахматной метафорой. Подводка — обзор напишу после перечитывания.</p>
+        <a class="button soon" href="#">Обзор скоро</a>
+    </article>
 
-      <article class="review-card survival">
-        <img class="book-cover" src="https://via.placeholder.com/120x180?text=Обложка" width="120" height="180" alt="Обложка книги «Тихий Берег»">
-        <div class="card-body">
-          <p class="card-meta">Выживание · <time datetime="2026-03-02">2 марта 2026</time></p>
-          <h2 class="card-title"><a href="severova-tihiy.html">Тихий Берег</a></h2>
-          <p class="card-author">Марина Северова</p>
-          <p class="card-excerpt">Быт и техника описаны детально…</p>
-          <a class="button" href="severova-tihiy.html" aria-label="Читать обзор: Тихий Берег">Читать обзор</a>
-        </div>
-      </article>
+    <h2 class="section-title" id="boevoe">Боевое фэнтези</h2>
+    <article class="review-card boevoe">
+        <p class="card-meta">Топ жанра · Литрес</p>
+        <h3 class="card-title">Укротитель. Зверолов с Юга</h3>
+        <p class="card-author">Николай Скиба</p>
+        <p class="card-excerpt">Крепкое боевое фэнтези без лишней лирики: герой-зверолов, плотный экшн, внятная мотивация. В подборках Литреса держится высоко. Подводка — обзор напишу после перечитывания.</p>
+        <a class="button soon" href="#">Обзор скоро</a>
+    </article>
 
-      <article class="review-card prose">
-        <img class="book-cover" src="https://via.placeholder.com/120x180?text=Обложка" width="120" height="180" alt="Обложка книги «Долг перед утром»">
-        <div class="card-body">
-          <p class="card-meta">Серьёзная проза · <time datetime="2026-02-20">20 февраля 2026</time></p>
-          <h2 class="card-title"><a href="gromov-dolg.html">Долг перед утром</a></h2>
-          <p class="card-author">Леонид Громов</p>
-          <p class="card-excerpt">Язык точный, без пафоса…</p>
-          <a class="button" href="gromov-dolg.html" aria-label="Читать обзор: Долг перед утром">Читать обзор</a>
-        </div>
-      </article>
-    </section>
-  </main>
+    <h2 class="section-title" id="postap">Постапокалипсис</h2>
+    <article class="review-card postap">
+        <p class="card-meta">Гибрид постап + ЛитРПГ · топ AT</p>
+        <h3 class="card-title">Играть, чтобы жить</h3>
+        <p class="card-author">Дмитрий Рус</p>
+        <p class="card-excerpt">Мир после катастрофы, где выживание завязано на игровой интерфейс. Ровный темп, понятные ставки. Подводка — обзор напишу после перечитывания.</p>
+        <a class="button soon" href="#">Обзор скоро</a>
+    </article>
 
-  <footer class="site-footer">
-    <p>Мы во ВКонтакте: <a href="https://vk.com" rel="noopener">vk.com</a></p>
+    <h2 class="section-title" id="prose">Серьёзная проза</h2>
+    <article class="review-card prose">
+        <p class="card-meta">2 марта 2026</p>
+        <h3 class="card-title">Тихий Берег</h3>
+        <p class="card-author">Марина Северова</p>
+        <p class="card-excerpt">Быт и техника описаны детально: видно, что автор понимает, как устроен реальный быт в поле. Середина провисает из-за повторов. Держит внимание, но ждать вторую часть необязательно.</p>
+        <a class="button" href="severova-tihiy.html">Читать обзор</a>
+    </article>
+    <article class="review-card prose">
+        <p class="card-meta">20 февраля 2026</p>
+        <h3 class="card-title">Долг перед утром</h3>
+        <p class="card-author">Леонид Громов</p>
+        <p class="card-excerpt">Язык точный, без пафоса, героиня убедительна в бытовых сценах. Концовка оставлена недосказанной — кому-то плюс, кому-то минус. Читается за вечер и не требует перечитывания.</p>
+        <a class="button" href="gromov-dolg.html">Читать обзор</a>
+    </article>
+</main>
+<footer class="site-footer">
+    <p>Обзоры пишутся по личному опыту чтения. Если книга не зашла — об этом будет написано прямо в тексте, без смягчений.</p>
     <p>Ресурс участвует в партнёрских программах. Переходя по ссылкам, вы поддерживаете развитие проекта.</p>
-  </footer>
+    <p>Исходная страница во «ВКонтакте»: <a href="https://vk.ru/o.p.naumov">vk.ru/o.p.naumov</a></p>
+    <p>© 2026 Миры, рождённые из слов.</p>
+</footer>
 </body>
 </html>
