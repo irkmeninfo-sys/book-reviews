@@ -6,15 +6,14 @@
 <title>Миры, рождённые из слов — материалы</title>
 <meta name="description" content="Честные разборы и прямые ссылки на книги. Без воды и навязывания.">
 
-<!-- Open Graph для VK -->
+<!-- Open Graph для VK (картинка превью) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Миры, рождённые из слов — честные обзоры книг">
 <meta property="og:description" content="ЛитРПГ, попаданцы, боевое фэнтези, постапокалипсис, проза. Суть без пересказа сюжета.">
 <meta property="og:image" content="https://irkmeninfo-sys.github.io/book-reviews/cover.jpeg">
 <meta property="og:url" content="https://irkmeninfo-sys.github.io/book-reviews/">
 
-<!-- Яндекс Метрика (замени XXXXXXX на номер счётчика после регистрации) -->
-<!-- Yandex.Metrika counter -->
+<!-- Яндекс Метрика: замени XXXXXXX на номер счётчика после регистрации -->
 <script type="text/javascript">
    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
    m[i].l=1*new Date();
@@ -24,7 +23,6 @@
    ym(XXXXXXX, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true });
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/XXXXXXX" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
 
 <style>
 * { box-sizing: border-box; }
@@ -43,12 +41,12 @@ main, .site-footer { width: min(100% - 32px, 720px); margin-inline: auto; }
     padding: 48px 16px;
     border-bottom: 1px solid #d9cfba;
     background:
-        linear-gradient(rgba(22,19,16,.45), rgba(22,19,16,.6)),
+        linear-gradient(rgba(20,17,14,.28), rgba(20,17,14,.42)),
         url("cover.jpeg") center/cover no-repeat;
     color: #fffdf9;
     text-align: center;
 }
-.site-title { font-size: 1.6rem; font-weight: 700; margin: 0; color: #fffdf9; }
+.site-title { font-size: 1.6rem; font-weight: 700; margin: 0; color: #fffdf9; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
 .site-sub { color: #ece5d6; margin: 6px 0 0; font-size: .95rem; }
 .nav { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; font-size: .9rem; justify-content: center; }
 .nav a { color: #ece5d6; border-bottom: 1px solid transparent; }
@@ -89,9 +87,9 @@ main, .site-footer { width: min(100% - 32px, 720px); margin-inline: auto; }
 
 .site-footer { padding: 24px 0 40px; border-top: 1px solid #d9cfba; margin-top: 16px; color: #6b6253; font-size: .85rem; }
 .site-footer a { text-decoration: underline; }
-.subscribe-block { background: #fffdf9; border-radius: 8px; padding: 18px 20px; margin: 20px 0; border-left: 4px solid #4A90E2; }
-.subscribe-block h3 { margin: 0 0 8px; font-size: 1rem; color: #2c2a26; }
-.subscribe-block p { margin: 0 0 10px; font-size: .9rem; }
+.subscribe-block { background: #fffdf9; border-radius: 8px; padding: 18px 20px; margin: 8px 0 28px; border-left: 4px solid #4A90E2; box-shadow: 0 2px 10px rgba(60,45,20,.08); }
+.subscribe-block h3 { margin: 0 0 8px; font-size: 1.05rem; color: #2c2a26; }
+.subscribe-block p { margin: 0 0 10px; font-size: .9rem; color: #4a443a; }
 .subscribe-block .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 </style>
 </head>
@@ -109,6 +107,21 @@ main, .site-footer { width: min(100% - 32px, 720px); margin-inline: auto; }
 </header>
 <main id="content">
     <p class="intro">Здесь лежат короткие обзоры книг, которые действительно стоили времени. Каждый обзор — это суть без пересказа сюжета, честное «что работает, что нет» и прямые ссылки на магазины.</p>
+
+    <!-- Подписка вверху: главный CTA, чтобы не зависел от прокрутки -->
+    <div class="subscribe-block">
+        <h3>Подпишись на новые обзоры</h3>
+        <p>Следуй за разборами в VK — там выходят новые обзоры и мысли о книгах. Позже добавлю рассылку на почту, чтобы обзоры приходили прямо в ящик.</p>
+        <div class="button-row">
+            <a class="button vk" href="https://vk.ru/miry_iz_slov">Подписаться в VK</a>
+        </div>
+        <!-- МЕСТО ПОД ФОРМУ UNISENDER. Когда зарегистрируешься и скопируешь HTML-код формы —
+             раскомментируй строки ниже и вставь код между ними:
+        <div class="email-form">
+            [КОД ФОРМЫ UNISENDER СЮДА]
+        </div>
+        -->
+    </div>
 
     <h2 class="section-title" id="litrpg">ЛитРПГ и фэнтези</h2>
     <article class="review-card litrpg">
@@ -168,18 +181,6 @@ main, .site-footer { width: min(100% - 32px, 720px); margin-inline: auto; }
         <p class="card-excerpt">Язык точный, без пафоса, героиня убедительна в бытовых сценах. Концовка оставлена недосказанной — кому-то плюс, кому-то минус. Читается за вечер и не требует перечитывания.</p>
         <a class="button" href="gromov-dolg.html">Читать обзор</a>
     </article>
-
-    <!-- Блок подписки -->
-    <div class="subscribe-block">
-        <h3>Подпишись на новые обзоры</h3>
-        <p>Два способа не пропустить разбор:</p>
-        <div class="button-row">
-    <a class="button vk" href="https://vk.ru/miry_iz_slov">Следить за обзорами в VK</a>
-</div>
-        <p style="margin-top:16px;">Или получай обзоры на почту — без спама, только новые разборы:</p>
-        <!-- ВСТАВЬ СЮДА КОД ФОРМЫ UNISENDER -->
-        <p style="font-size:.8rem; color:#8a7f6a; margin-top:10px;">Форма подписки появится здесь после регистрации в Unisender.</p>
-    </div>
 </main>
 <footer class="site-footer">
     <p>Обзоры пишутся по личному опыту чтения. Если книга не зашла — об этом будет написано прямо в тексте, без смягчений.</p>
