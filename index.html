@@ -115,11 +115,19 @@ main, .site-footer { width: min(100% - 32px, 720px); margin-inline: auto; }
         <div class="button-row">
             <a class="button vk" href="https://vk.ru/miry_iz_slov">Подписаться в VK</a>
         </div>
-        <!-- МЕСТО ПОД ФОРМУ UNISENDER. Когда зарегистрируешься и скопируешь HTML-код формы —
-             раскомментируй строки ниже и вставь код между ними:
         <div class="email-form">
-            [КОД ФОРМЫ UNISENDER СЮДА]
-        </div>
+  <form action="https://app.unisender.com/subscribe.php" method="post" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+    <input type="hidden" name="list" value="2">
+    <input type="hidden" name="action" value="subscribe">
+    <input type="hidden" name="format" value="html">
+    <input type="email" name="email" placeholder="ваш@email.ru" required
+           style="flex:1; min-width:180px; padding:9px 12px; border:1px solid #d9cfba; border-radius:4px; font-size:.9rem;">
+    <button type="submit" class="button vk" style="border:none; cursor:pointer;">Подписаться на почту</button>
+    <label style="width:100%; font-size:.78rem; color:#8a7f6a;">
+      <input type="checkbox" required> Согласен на обработку персональных данных
+    </label>
+  </form>
+</div>
         -->
     </div>
 
